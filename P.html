@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wi-Fi Grátis - Conecte-se</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f4f9; text-align: center; padding: 50px; }
+        .login-box { background: white; padding: 30px; border-radius: 8px; box-shadow: 0px 0px 10px rgba(0,0,0,0.1); display: inline-block; width: 300px; }
+        input[type="text"], input[type="email"] { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        input[type="submit"] { background: #007bff; color: white; border: none; padding: 10px; width: 100%; border-radius: 4px; cursor: pointer; font-size: 16px; }
+        input[type="submit"]:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+
+<div class="login-box">
+    <h2>Acesse o Wi-Fi</h2>
+    <p>Preencha os dados abaixo para liberar seu acesso gratuito.</p>
+    
+    <!-- Formulário que captura o Lead -->
+    <form id="leadForm">
+        <input type="text" id="nome" placeholder="Seu Nome completo" required>
+        <input type="email" id="email" placeholder="Seu melhor E-mail" required>
+        <input type="submit" value="Liberar Internet">
+    </form>
+
+    <!-- Formulário oculto que conversa com o MikroTik -->
+    <form name="sendin" action="$(link-login-only)" method="post" style="display:none;">
+        <input type="hidden" name="username" value="cliente_lead" />
+        <input type="hidden" name="password" value="leads_password" />
+        <input type="hidden" name="dst" value="$(link-orig)" />
+        <input type="hidden" name="popup" value="true" />
+    </form>
+</div>
+
+<script>
+document.getElementById('leadForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    var nome = document.getElementById('nome').value;
+    var email = document.getElementById('email').value;
+    
+    // URL da sua webhook para salvar os leads (Ex: n8n, Make, ou seu servidor)
+    var webhookUrl = "https://sua-webhook-aqui.com/leads"; 
+    
+    // Envia os dados do Lead em segundo plano
+    fetch(webhookUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ nome: nome, email: email, mac: "$(mac)" })
+    })
+    .then(response => {
+        // Independentemente do sucesso do salvamento, submete o login para o MikroTik não travar o usuário
+        document.sendin.submit();
+    })
+    .catch(error => {
+        console.error('Erro ao salvar lead:', error);
+        // Libera a internet mesmo se a webhook falhar para não gerar suporte
+        document.sendin.submit();
+    });
+});
+</script>
+
+</body>
+</html>
