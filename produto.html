@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <title>BASKA</title>
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/produto.css">
+</head>
+
+<body>
+    <header class="container">
+        <h2>
+            <a href="index.html">
+                <img src="img/produtos/TENIS DE BASQUETE 1.jpg" alt="Logo">
+            </a>
+        </h2>
+        <p class="sacola">
+            Nenhum item na sacola de compras
+        </p>
+        <nav class="menu-opcoes">
+            <ul>
+                <li><a href="#">Sua Conta</a></li>
+                <li><a href="#">Lista de Desejos</a></li>
+                <li><a href="#">Cartão Fidelidade</a></li>
+                <li><a href="index.html">BK</a></li>
+                <li><a href="#">Ajuda</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main class="produto">
+        <h1></h1>
+        <p>por apenas R$ 98,000</p>
+        <form>
+            <fieldset class="cores">
+                <input type="range" min="220" max="240" value="240" step="1" name="tamanho" id="tamanho">
+                <output for="tamanho" name="valortamanho" id="valortamanho">240</output>
+                <legend>Escolha a cor:</legend>
+                <input type="radio" name="cor" value="verde" id="verde" checked>
+                <label for="verde">
+                    <img src="img/produtos/TENIS DE BASQUETE 1.jpg" alt="Produto	na	cor	verde">
+                </label>
+            </fieldset>
+
+            <button type="button" class="comprar" onclick="window.location.href='checkout.html';">Comprar</button>
+        </form>
+    </main>
+
+    <div class="detalhes">
+        <h2>Detalhes da </h2>
+        <p>COLOQUE O TEXTO DO ITEM.</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Especificação</th>
+                    <th>Detalhe</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Motor</td>
+                    <td>999 cc, 4 cilindros em linha (152 cv)</td>
+                </tr>
+                <tr>
+                    <td>Suspensão</td>
+                    <td>Eletrônica Semiativa (SAES)</td>
+                </tr>
+                <tr>
+                    <td>Tanque</td>
+                    <td>19 Litros</td>
+                </tr>
+                <tr>
+                    <td>Transmissão</td>
+                    <td>6 velocidades com Quickshifter bidirecional</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    </div>
+
+    <footer>
+        <div class="container">
+            <img src="img/logo-rodape" alt="Logo	da	Mirror	Fashion">
+            <ul class="social">
+                <li><a href="http://facebook.com/mirrorfashion">Facebook</a></li>
+                <li><a href="http://tiktok.com/">TikTok</a></li>
+                <li><a href="https://www.instagram.com//">Instagram</a></li>
+            </ul>
+        </div>
+    </footer>
+    <script src="js/produto.js"></script>
+</body>
+
+</html>

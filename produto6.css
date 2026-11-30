@@ -1,0 +1,211 @@
+/* =========================================
+   ESTILOS GERAIS DO PRODUTO
+   ========================================= */
+
+.produto {
+    color: #333;
+    line-height: 1.3;
+    margin-top: 2em;
+}
+
+.produto h1 {
+    font-size: 1.8em;
+    font-weight: bold;
+    margin-left: 390px;
+}
+
+.produto p {
+    font-size: 1.2em;
+    font-style: italic;
+    margin-bottom: 1em;
+    margin-left: 395px;
+}
+
+.produto legend {
+    display: block;
+    font: bold 0.9em/2.5 Arial;
+    text-transform: uppercase
+}
+
+/* =========================================
+   FORMULÁRIO DE CORES
+   ========================================= */
+.cores {
+    position: relative;
+    padding-top: 90px;
+    margin-left: 450px;
+}
+
+.cores legend {
+    position: absolute;
+    top: 0;
+    left: 0;
+    margin-left: 20px;
+}
+
+/* Bolinhas de Seleção (Pseudo-elementos) */
+.cores label::after {
+    content: '';
+    display: block;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    box-sizing: border-box;
+    position: absolute;
+    top: 30px;
+    border: 6px solid rgba(0,0,0,0);
+    transition: 1s;
+    cursor: pointer;
+}
+
+/* Posição e Cor de cada bolinha */
+
+label[for="preto"]::after { background-color: #000000df; left: 0; }
+label[for="azul"]::after  { background-color: #0e0a47; left: 60px; }
+label[for="Vermelho"]::after { background-color: #ff0000df; left: 120px; }
+
+
+
+/* Interações (Hover e Checked) */
+.cores label:hover::after {
+    border: 6px solid rgba(0,0,0,0.1);
+}
+
+.cores input:checked + label::after {
+    border: 6px solid rgba(0,0,0,0.3);
+}
+
+/* =========================================
+   EXIBIÇÃO DE IMAGENS E INPUTS
+   ========================================= */
+/* Esconde o input nativo de radio */
+.cores input[type="radio"] {
+    display: none;
+}
+
+/* Esconde as imagens dos inputs que NÃO estão checados */
+.cores input:not(:checked) + label img {
+    display: none;
+}
+
+/* Imagem responsiva */
+.cores label img {
+    display: block;
+    max-width: 100%;
+    margin-left: 290px;
+    border: #000000 solid 3px;
+}
+
+/* =========================================
+   BOTÃO DE COMPRAR
+   ========================================= */
+.comprar {
+    background: #91BD3C;
+    border: none;
+    color: #333;
+    font-size: 1.4em;
+    text-transform: uppercase;
+    box-shadow: 0 1px 3px #777;
+    display: block;
+    padding: 0.5em 1em;
+    margin: 1em 0;
+    cursor: pointer;
+    margin-left: 425px;
+}
+
+.detalhes {
+    padding: 2em 0;
+    margin: 0 auto;
+}
+
+.detalhes h2 {
+    font-size: 1.5em;
+    line-height: 2;
+    margin-left: 290px;
+}
+
+.detalhes p {
+    margin: 1em 0;
+    font-size: 1em;
+    line-height: 1.5;
+    max-width: 36em;
+    margin-left: 290px;
+}
+
+/* =========================================
+   NOVO: TABELA DE CARACTERÍSTICAS
+   ========================================= */
+table {
+    border-spacing: 0.2em;
+    border-collapse: separate;
+    margin-left: 290px;
+    margin-top: 10px;
+}
+
+thead {
+    background-color: #999;
+}
+
+thead th {
+    font-weight: bold;
+    padding: 0.3em 1em;
+    text-align: center;
+}
+
+td {
+    padding: 0.3em;
+}
+
+/* Estilo zebrado para as linhas pares */
+tr:nth-child(2n) {
+    background-color: #CCC;
+}
+
+/* Deixa a primeira coluna em itálico */
+td:first-child {
+    font-style: italic;
+}
+
+/* =========================================
+   MEDIA QUERIES (Responsividade)
+   ========================================= */
+
+/* Ajuste de fonte para telas a partir de 500px */
+@media (min-width: 500px) {
+    .detalhes {
+        font-size: 1.2em;
+    }
+}
+
+/* Reorganização do layout do produto para telas a partir de 630px (Desktop) */
+@media (min-width: 630px) {
+    .produto {
+        position: relative;
+        padding-left: 40%;
+        font-size: 1.2em;
+    }
+
+    .cores {
+        position: static;
+        padding: 0;
+    }
+
+    .cores legend {
+        position: static;
+    }
+
+    .cores label img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        max-width: 35%;
+        max-height: 100%;
+    }
+
+    .cores label::after {
+        position: static;
+        float: left;
+        margin-right: 10px;
+    }
+}
+
